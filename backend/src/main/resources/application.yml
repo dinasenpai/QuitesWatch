@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: quietswatch-backend
+
+  # PostgreSQL
+  datasource:
+    url: jdbc:postgresql://localhost:5433/quietswatch
+    username: postgres
+    password: faGGersum
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+
+  # MongoDB
+  data:
+    mongodb:
+      uri: mongodb://qw_admin:faGGersumG@localhost:27017/quietswatch?authSource=admin
+
+  # Disable auto Docker Compose management
+  docker:
+    compose:
+      enabled: false
+
+server:
+  port: 8080
+
+# JWT config
+jwt:
+  secret: 7a9f3c2e8b1d4e6f0a5c7b9d2e4f6a8c1b3d5e7f9a2c4e6b8d0f2a4c6e8b0d2f
+  access-token-expiry: 900000        # 15 minutes in ms
+  refresh-token-expiry: 2592000000   # 30 days in ms
+
+# CORS — allow React Native dev server
+cors:
+  allowed-origins: "*"

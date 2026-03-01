@@ -1,0 +1,60 @@
+version: '3.9'
+
+networks:
+  quietswatch-network:
+    name: quietswatch-network
+    driver: bridge
+
+volumes:
+  qw-postgres-data:
+    name: qw-postgres-data
+  qw-mongo-data:
+    name: qw-mongo-data
+
+services:
+
+  qw-postgres:
+    image: postgis/postgis:16-3.4
+    container_name: qw-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: quietswatch
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: faGGersum
+    ports:
+      - "5433:5432"
+    volumes:
+      - qw-postgres-data:/var/lib/postgresql/data
+      - ./postgres/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - quietswatch-network
+
+  qw-pgadmin:
+    image: dpage/pgadmin4
+    container_name: qw-pgadmin
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: samarsparsh18@gmail.com
+      PGADMIN_DEFAULT_PASSWORD: faGGersum
+    ports:
+      - "5051:80"
+    depends_on:
+      - qw-postgres
+    networks:
+      - quietswatch-network
+
+  qw-mongo:
+    image: mongo:7
+    container_name: qw-mongo
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: qw_admin
+      MONGO_INITDB_ROOT_PASSWORD: faGGersum
+      MONGO_INITDB_DATABASE: quietswatch
+    ports:
+      - "27017:27017"
+    volumes:
+      - qw-mongo-data:/data/db
+      - ./mongo/init.js:/docker-entrypoint-initdb.d/init.js
+    networks:
+      - quietswatch-network
